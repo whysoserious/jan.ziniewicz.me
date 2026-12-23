@@ -1,0 +1,74 @@
+/* Two colours. Each page has one as its ground, and shows a piece of the other page. */
+:root { --ink: #0b0b0b; --paper: #e8e8e5; --gap: clamp(16px, 2vw, 32px); }
+.dark  { --bg: var(--ink); --fg: var(--paper); color-scheme: dark; }
+.light { --bg: var(--paper); --fg: var(--ink); color-scheme: light; }
+
+* { box-sizing: border-box; margin: 0; }
+html, .dark, .light { background: var(--bg); color: var(--fg); }
+body { font: 400 clamp(18px, 1.35vw, 24px)/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* The name is as wide as its column. name.js sets the accurate values for the font of the
+   system; these are the values for Helvetica Neue. */
+h1 { font-size: 12vw; font-size: 24.44cqi; white-space: nowrap; font-weight: 700; line-height: .84; letter-spacing: -.045em; margin-left: -.023em; }
+
+.split { display: grid; grid-template-columns: 2fr 1fr; }
+.split { min-height: 100vh; min-height: 100svh; }   /* both pages open with one full screen */
+.side { display: flex; flex-direction: column; justify-content: space-between; gap: 64px; padding: var(--gap); min-width: 0; container-type: inline-size; position: relative; z-index: 1; }
+.text { max-width: 30em; }
+
+.links { list-style: none; padding: 0; margin-top: 1.4em; display: flex; flex-wrap: wrap; gap: 12px; }
+.links a, .bar a, button { display: inline-block; font: inherit; font-weight: 700; color: var(--fg); background: var(--bg); border: 3px solid var(--fg); border-radius: 0; padding: .45em .8em; text-decoration: none; cursor: pointer; }
+.links a:hover, .bar a:hover, button:hover { background: var(--fg); color: var(--bg); }
+
+.mail { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.other { display: flex; flex-direction: column; justify-content: flex-end; padding: var(--gap); text-decoration: none; min-width: 0; }
+.other p { font-size: clamp(26px, 2.5vw, 46px); font-weight: 700; line-height: 1.02; letter-spacing: -.025em; }
+.other span { margin-top: .7em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.other:hover span { text-decoration-thickness: 5px; }
+.other:focus-visible { outline-offset: -8px; }
+.other img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; object-position: left top; margin-bottom: var(--gap); }
+
+h2 { font-size: clamp(40px, 6vw, 120px); font-weight: 700; line-height: .9; letter-spacing: -.04em; margin-left: -.05em; }
+
+/* The pictures of a row fill the width and have the same height. No picture is cropped. */
+.plots { display: grid; gap: calc(var(--gap) * 1.5); padding: var(--gap) var(--gap) calc(var(--gap) * 3); }
+.row { display: flex; gap: var(--gap); }
+.plot { flex: var(--r) 1 0; min-width: 0; text-decoration: none; }
+.plot img { display: block; width: 100%; height: auto; }
+.plot span { display: block; margin-top: .5em; font-size: 16px; font-weight: 700; }
+.plot:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+html:has(dialog[open]) { overflow: hidden; }
+dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--bg); color: var(--fg); }
+dialog[open] { display: flex; flex-direction: column; }
+.view { flex: 1; min-height: 0; overflow: auto; display: flex; padding: var(--gap); }
+.view img { flex: none; margin: auto; object-fit: contain; cursor: zoom-in; }
+.view.real { padding: 0; }
+.view.real img { cursor: zoom-out; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px var(--gap); border-top: 3px solid; font-size: 16px; }
+.bar strong { flex: 1 1 100px; }
+
+@media (max-width: 700px) {
+  .split { grid-template-columns: 1fr; }
+  .split { grid-template-rows: 1fr auto; }
+  .other { min-height: 34svh; }
+  .other img { flex: none; height: max(110px, min(31svh, 100svh - 495px)); }
+  .row { flex-direction: column; gap: calc(var(--gap) * 1.5); }
+  .plot { flex: none; }
+  .bar strong { flex-basis: 100%; }
+  .bar { gap: 6px; }
+  .bar a, .bar button { padding: .45em .5em; border-width: 2px; font-size: 15px; }
+}
+
+::selection { background: #888; color: #000; }
+
+/* A phone on its side */
+@media (min-width: 701px) and (max-height: 480px) {
+  body { font-size: 16px; }
+  .side { gap: 12px; }
+  .links { margin-top: .7em; }
+  .other p { font-size: 22px; }
+}
