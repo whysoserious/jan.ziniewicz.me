@@ -15,8 +15,14 @@ h1 { font-size: 12vw; font-size: 24.44cqi; white-space: nowrap; font-weight: 700
 
 .split { display: grid; grid-template-columns: 2fr 1fr; }
 .split { min-height: 100vh; min-height: 100svh; }   /* both pages open with one full screen */
-.side { display: flex; flex-direction: column; justify-content: space-between; gap: 64px; padding: var(--gap); min-width: 0; container-type: inline-size; position: relative; z-index: 1; }
+.side { background: var(--bg); display: flex; flex-direction: column; justify-content: space-between; gap: 64px; padding: var(--gap); min-width: 0; container-type: inline-size; position: relative; z-index: 1; }
 .text { max-width: 30em; }
+
+/* Only the art page has a scroll bar. The dark page keeps the same space free, in the colour of
+   its right column, so the columns are equal on the two pages. */
+@media (min-width: 701px) {
+  html.dark { scrollbar-gutter: stable; background: var(--paper); }
+}
 
 .links { list-style: none; padding: 0; margin-top: 1.4em; display: flex; flex-wrap: wrap; gap: 12px; }
 .links a, .bar a, button { display: inline-block; font: inherit; font-weight: 700; color: var(--fg); background: var(--bg); border: 3px solid var(--fg); border-radius: 0; padding: .45em .8em; text-decoration: none; cursor: pointer; }
@@ -54,8 +60,8 @@ dialog[open] { display: flex; flex-direction: column; }
 @media (max-width: 700px) {
   .split { grid-template-columns: 1fr; }
   .split { grid-template-rows: 1fr auto; }
-  .other { min-height: 34svh; }
-  .other img { flex: none; height: max(110px, min(31svh, 100svh - 495px)); }
+  .side { gap: 32px; }
+  .other { height: 44vh; height: 44svh; min-height: 236px; }   /* equal on the two pages */
   .row { flex-direction: column; gap: calc(var(--gap) * 1.5); }
   .plot { flex: none; }
   .bar strong { flex-basis: 100%; }
