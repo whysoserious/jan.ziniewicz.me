@@ -1,4 +1,4 @@
-/* Two colours: day is dark, night is light. */
+/* Two colours. */
 :root { --ink: #0b0b0b; --paper: #e8e8e5; --gap: clamp(16px, 2vw, 32px); }
 .dark  { --bg: var(--ink); --fg: var(--paper); color-scheme: dark; }
 .light { --bg: var(--paper); --fg: var(--ink); color-scheme: light; }
@@ -12,7 +12,7 @@ a { color: inherit; }
 .button, button { display: inline-block; font: inherit; font-weight: 700; color: var(--fg); background: var(--bg); border: 3px solid var(--fg); border-radius: 0; padding: .45em .8em; text-decoration: none; cursor: pointer; }
 .button:hover, button:hover { background: var(--fg); color: var(--bg); }
 
-/* The first screen: day above the horizon, night below it, and the name on the horizon. */
+/* The first screen: a dark half, a light half, and the name on the horizon between them. */
 .top { position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr 1fr; min-height: 100vh; min-height: 100svh; }
 .half { display: flex; justify-content: space-between; gap: 20px var(--gap); padding: var(--gap); }
 .half.dark { align-items: flex-start; padding-bottom: calc(7vw + var(--gap)); }
@@ -26,11 +26,11 @@ a { color: inherit; }
 .name { position: absolute; inset: 50% 0 auto; margin-inline: var(--gap); container-type: inline-size; color: #f3f3f0; mix-blend-mode: difference; }
 h1 { font-size: 15vw; font-size: 16.89cqi; margin-left: -.014em; translate: 0 -.03em; line-height: 0; white-space: nowrap; font-weight: 700; letter-spacing: -.045em; }
 
-.more { display: grid; grid-template-columns: 1fr 1fr; }
-.more > div { padding: calc(var(--gap) * 1.5) var(--gap); min-width: 0; }
-.more h2 { font-weight: 700; line-height: 1.02; font-size: clamp(26px, 3.6vw, 80px); letter-spacing: -.025em; }
-.links { list-style: none; padding: 0; margin-top: 1.2em; }
-.links, .mail { display: flex; flex-wrap: wrap; gap: 12px; }
+/* The small text with the links. The space around each link makes it easy to touch. */
+.info ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.2em; margin-bottom: -.5em; }
+.info li { display: flex; flex-wrap: wrap; gap: 0 .8em; }
+.info a, .info button { padding: .5em 0; border: 0; font-weight: 400; color: inherit; background: none; text-decoration: underline; text-underline-offset: .2em; }
+.info a:hover, .info button:hover { color: inherit; background: none; text-decoration-thickness: 3px; }
 
 .plots h2 { font-size: clamp(40px, 6vw, 120px); font-weight: 700; line-height: .9; letter-spacing: -.04em; margin-left: -.05em; }
 
@@ -54,7 +54,6 @@ dialog[open] { display: flex; flex-direction: column; }
 
 @media (max-width: 700px) {
   .half.light { flex-direction: column; align-items: flex-start; justify-content: flex-end; }
-  .more { grid-template-columns: 1fr; }
   .row { flex-direction: column; gap: calc(var(--gap) * 1.5); }
   .plot { flex: none; }
   .bar strong { flex-basis: 100%; }
@@ -63,6 +62,6 @@ dialog[open] { display: flex; flex-direction: column; }
 }
 
 /* A phone on its side */
-@media (min-width: 701px) and (max-height: 480px) { body { font-size: 16px; } .role, .more h2 { font-size: 26px; } }
+@media (min-width: 701px) and (max-height: 480px) { body { font-size: 16px; } .role { font-size: 26px; } }
 
 ::selection { background: #888; color: #000; }
