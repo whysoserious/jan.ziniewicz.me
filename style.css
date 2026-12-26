@@ -21,10 +21,11 @@ header p { max-width: 30ch; }
 .numbers a { display: grid; place-items: center; height: 1.9em; text-decoration: none; }
 .numbers a[aria-current] { background: var(--ink); color: var(--paper); }
 
-/* Each work is as large as the screen permits. No work is cropped. */
-main { display: grid; gap: 12vh; padding: var(--gap) var(--gap) var(--gap) 0; }
+/* A work and the gap below it are as high as the screen, so there is one work at a time.
+   No work is cropped. */
+main { display: grid; gap: 20vh; padding: var(--gap) var(--gap) 10vh 0; }
 .plot { scroll-margin-top: var(--gap); width: fit-content; }
-.plot img { display: block; width: min(77vw - 3 * var(--gap), (100vh - 2 * var(--gap)) * var(--r)); max-width: 100%; height: auto; }
+.plot img { display: block; width: min(64vw, 80vh * var(--r)); max-width: 100%; height: auto; }
 
 html:has(dialog[open]) { overflow: hidden; }
 dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--paper); color: var(--ink); }
@@ -44,7 +45,7 @@ dialog[open] { display: flex; flex-direction: column; }
   .numbers { display: none; }
   .links { display: flex; flex-wrap: wrap; gap: 0 1.5em; }
   .links a, .links button { display: inline-block; padding: .7em 0; }
-  main { gap: var(--gap); padding: 0 var(--gap) var(--gap); }
+  main { gap: 72px; padding: 0 var(--gap) 72px; }
   .plot, .plot img { width: 100%; }
   .bar { justify-content: space-between; gap: 0 .8em; font-size: 14px; }
   .bar > * { padding: 1em 0; }

@@ -67,7 +67,7 @@
   const numbers = [...document.querySelectorAll('.numbers a')];
   numbers.forEach((n, i) => n.addEventListener('click', e => {
     e.preventDefault();                       // no #hash: it opens the viewer after a reload
-    plots[i].scrollIntoView();
+    plots[i].scrollIntoView({ block: innerWidth > 700 ? 'center' : 'start' });
   }));
   function mark() {
     const end = scrollY + innerHeight > document.documentElement.scrollHeight - 2;
