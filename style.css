@@ -1,7 +1,7 @@
 /* Two colours, one font, one size of text. */
 :root { --ink: #0b0b0b; --paper: #e8e8e5; --gap: clamp(16px, 1.6vw, 28px); }
 * { box-sizing: border-box; margin: 0; }
-html { background: var(--paper); color: var(--ink); color-scheme: light; }
+html { scroll-padding-bottom: calc(var(--gap) + 30px); background: var(--paper); color: var(--ink); color-scheme: light; }
 body { font: 400 15px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; -webkit-text-size-adjust: 100%; }
 h1, h2 { font: inherit; }
 h1 { font-weight: 700; }
@@ -13,10 +13,10 @@ a:hover, button:hover { background: var(--ink); color: var(--paper); }
 
 /* The text stays on the left. The works move on the right. On a wide screen the page stays in the
    middle, so the text and the works are near each other. */
-body { display: grid; grid-template-columns: max(274px, min(32vw, 30ch + 2 * var(--gap))) minmax(0, 1fr); max-width: 1300px; margin: 0 auto; }
+body { display: grid; grid-template-columns: max(250px, min(32vw, 30ch + 2 * var(--gap))) minmax(0, 1fr); max-width: 1300px; margin: 0 auto; }
 header { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--gap); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; overflow: auto; }
 header p { max-width: 30ch; }
-.links li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1em; }
+.links li { display: flex; flex-wrap: wrap; gap: 0 1.5em; }
 @media (pointer: coarse) { .links a, .links button { padding: .3em 0; } }
 
 /* Each number starts on the left edge of the text. The black mark is as wide as the number, so it
@@ -28,12 +28,16 @@ header p { max-width: 30ch; }
 .numbers a[aria-current] span { background: var(--ink); color: var(--paper); }
 
 /* One work at a time, with equal margins on its left and right. No work is cropped. */
-main { display: grid; justify-items: center; gap: 18vh; padding: var(--gap) var(--gap) 9vh 0; }
+main { display: grid; justify-items: center; gap: 18vh; padding: var(--gap) var(--gap) max(9vh, var(--gap) + 40px) 0; }
 .plot { scroll-margin-top: var(--gap); width: fit-content; }
 .plot img { display: block; width: min(71vw, 86vh * var(--r)); max-width: 100%; height: auto; }
 
-/* The copyright line is always visible in the left column. On a phone it is below the last work. */
-footer { display: none; }
+/* The copyright line is always at the bottom of the screen, at the height of the email and in the
+   middle below the works. The works go behind it. On a phone it is below the last work. */
+header { grid-area: 1 / 1; }
+main, footer { grid-area: 1 / 2; }
+footer { align-self: end; position: sticky; bottom: 0; padding: 8px var(--gap) var(--gap) 0; background: var(--paper); text-align: center; }
+@media (pointer: coarse) { footer { padding-bottom: calc(var(--gap) + .3em); } }
 
 html:has(dialog[open]) { overflow: hidden; }
 dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--paper); color: var(--ink); }
@@ -54,8 +58,7 @@ dialog[open] { display: flex; flex-direction: column; }
   .links { display: flex; flex-wrap: wrap; gap: 0 1.5em; }
   .links a, .links button { display: inline-block; padding: .7em 0; }
   main { gap: 72px; padding: 0 var(--gap) 40px; }
-  .copyright { display: none; }
-  footer { display: block; margin-top: -32px; justify-self: start; }
+  footer { position: static; padding: 0 var(--gap) 40px; text-align: left; }
   .plot, .plot img { width: 100%; }
   .bar { justify-content: space-between; gap: 0 .8em; font-size: 14px; }
   .bar > * { padding: 1em 0; }
@@ -63,4 +66,4 @@ dialog[open] { display: flex; flex-direction: column; }
 }
 
 /* A phone on its side */
-@media (min-width: 701px) and (max-height: 480px) { body { font-size: 13px; line-height: 1.35; } header { gap: 8px; } }
+@media (min-width: 701px) and (max-height: 480px) { body { font-size: 13px; line-height: 1.35; } header { gap: 8px; } footer { padding-top: 2px; } }
