@@ -20,8 +20,8 @@ header p { max-width: 30ch; }
 
 /* Each number starts on the left edge of the text. The black mark is as wide as the number, so it
    starts there too. The link around the number is larger and easy to touch. */
-.numbers { display: grid; grid-template-columns: repeat(7, 3.5ch); }
-.numbers a { display: block; padding: .2em 0; text-decoration: none; }
+.numbers { display: grid; grid-template-columns: repeat(7, 3ch); }
+.numbers a { display: block; padding: .08em 0; text-decoration: none; }
 .numbers a:hover { background: none; color: inherit; text-decoration: underline; }
 .numbers span { display: inline-block; }
 .numbers a[aria-current] span { background: var(--ink); color: var(--paper); }
