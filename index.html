@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jan Ziniewicz, generative artist</title>
   <meta name="description" content="Jan Ziniewicz, generative artist. Drawings made by code and put on paper by a pen plotter.">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="theme-color" content="#e8e8e5">
   <meta property="og:title" content="Jan Ziniewicz, generative artist">
   <meta property="og:description" content="Drawings made by code and put on paper by a pen plotter.">
   <meta property="og:image" content="https://jan.ziniewicz.me/art/photos/cube.jpg">
@@ -14,111 +14,95 @@
   <link rel="canonical" href="https://jan.ziniewicz.me/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%230b0b0b' d='M0 0h1v2H0z'/%3E%3Cpath fill='%23e8e8e5' d='M1 0h1v2H1z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <script src="name.js" defer></script>
   <script src="mail.js" defer></script>
   <script src="gallery.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <div class="half dark">
-      <div>
-        <p class="role">Generative artist</p>
-        <p>I write programs that make drawings, and a pen plotter puts them on paper.</p>
-      </div>
+  <header>
+    <div>
+      <h1>Jan Ziniewicz</h1>
+      <p>Generative artist. I write programs that make drawings, and a pen plotter puts them on paper.</p>
     </div>
-    <div class="half light">
-      <div class="info">
-        <p>By day, I am a software engineer.</p>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/jan-ziniewicz/">LinkedIn</a></li>
-          <li><a href="https://bsky.app/profile/zinavige.bsky.social">Bluesky</a></li>
-          <li><button type="button" data-m="ZW0uemNpd2Vpbml6QG5hag==">Show email</button><noscript>Turn on JavaScript to see my email address.</noscript></li>
-        </ul>
-      </div>
-      <a class="button" href="#works">Selected works</a>
+    <ol class="numbers" aria-label="Works">
+      <!-- numbers -->
+      <li><a href="#corner-tower">1</a></li>
+      <li><a href="#cube">2</a></li>
+      <li><a href="#falling-blocks">3</a></li>
+      <li><a href="#facade">4</a></li>
+      <li><a href="#red-moire">5</a></li>
+      <li><a href="#pebbles">6</a></li>
+      <li><a href="#stacks">7</a></li>
+      <li><a href="#open-box">8</a></li>
+      <li><a href="#ring">9</a></li>
+      <li><a href="#dunes">10</a></li>
+      <li><a href="#ripple">11</a></li>
+      <li><a href="#bark">12</a></li>
+      <li><a href="#clouds">13</a></li>
+      <li><a href="#clouds-2">14</a></li>
+      <!-- /numbers -->
+    </ol>
+    <div>
+      <p>By day, I am a software engineer.</p>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/jan-ziniewicz/">LinkedIn</a></li>
+        <li><a href="https://bsky.app/profile/zinavige.bsky.social">Bluesky</a></li>
+        <li><button type="button" data-m="ZW0uemNpd2Vpbml6QG5hag==">Show email</button><noscript>Turn on JavaScript to see my email address.</noscript></li>
+      </ul>
     </div>
-    <div class="name"><h1>Jan Ziniewicz</h1></div>
   </header>
 
-  <main class="plots" id="works">
-    <h2>Selected works</h2>
+  <main>
     <!-- plots -->
-    <div class="row">
-      <a class="plot" id="corner-tower" style="--r:0.693" href="art/photos/corner-tower.jpg" data-size="3400 × 4908 px, 3.5 MB">
-        <img src="art/photos/corner-tower-s.webp" srcset="art/photos/corner-tower-s.webp 485w, art/photos/corner-tower-m.webp 970w, art/photos/corner-tower-l.webp 1663w" sizes="(max-width: 700px) 100vw, 31vw" width="3400" height="4908" loading="lazy" alt="A dark tower block, seen from the ground, in vertical lines">
-        <span>Corner tower</span>
-      </a>
-      <a class="plot" id="cube" style="--r:1.419" href="art/photos/cube.jpg" data-size="3419 × 2409 px, 2.1 MB">
-        <img src="art/photos/cube-s.webp" srcset="art/photos/cube-s.webp 700w, art/photos/cube-m.webp 1400w, art/photos/cube-l.webp 2400w" sizes="(max-width: 700px) 100vw, 65vw" width="3419" height="2409" loading="lazy" alt="A cube of blocks that breaks into small pieces on the left">
-        <span>Cube, coming apart</span>
-      </a>
-    </div>
-    <div class="row">
-      <a class="plot" id="falling-blocks" style="--r:0.702" href="art/photos/falling-blocks.jpg" data-size="2423 × 3454 px, 2.4 MB">
-        <img src="art/photos/falling-blocks-s.webp" srcset="art/photos/falling-blocks-s.webp 491w, art/photos/falling-blocks-m.webp 982w, art/photos/falling-blocks-l.webp 1684w" sizes="(max-width: 700px) 100vw, 32vw" width="2423" height="3454" loading="lazy" alt="A block with a square hole that breaks into hundreds of small boxes">
-        <span>Falling blocks</span>
-      </a>
-      <a class="plot" id="facade" style="--r:1.407" href="art/photos/facade.jpg" data-size="3656 × 2598 px, 1.8 MB">
-        <img src="art/photos/facade-s.webp" srcset="art/photos/facade-s.webp 700w, art/photos/facade-m.webp 1400w, art/photos/facade-l.webp 2400w" sizes="(max-width: 700px) 100vw, 64vw" width="3656" height="2598" loading="lazy" alt="A long glass building in vertical lines of different widths">
-        <span>Facade</span>
-      </a>
-    </div>
-    <div class="row">
-      <a class="plot" id="red-moire" style="--r:1.412" href="art/photos/red-moire.jpg" data-size="3399 × 2408 px, 2.9 MB">
-        <img src="art/photos/red-moire-s.webp" srcset="art/photos/red-moire-s.webp 700w, art/photos/red-moire-m.webp 1400w, art/photos/red-moire-l.webp 2400w" sizes="(max-width: 700px) 100vw, 47vw" width="3399" height="2408" loading="lazy" alt="Red and white waves of vertical lines on black paper">
-        <span>Red moiré</span>
-      </a>
-      <a class="plot" id="pebbles" style="--r:1.446" href="art/photos/pebbles.jpg" data-size="3614 × 2500 px, 2.7 MB">
-        <img src="art/photos/pebbles-s.webp" srcset="art/photos/pebbles-s.webp 700w, art/photos/pebbles-m.webp 1400w, art/photos/pebbles-l.webp 2400w" sizes="(max-width: 700px) 100vw, 49vw" width="3614" height="2500" loading="lazy" alt="Rounded shapes in a field of vertical lines">
-        <span>Pebbles</span>
-      </a>
-    </div>
-    <div class="row">
-      <a class="plot" id="stacks" style="--r:0.698" href="art/photos/stacks.jpg" data-size="2369 × 3396 px, 2.7 MB">
-        <img src="art/photos/stacks-s.webp" srcset="art/photos/stacks-s.webp 488w, art/photos/stacks-m.webp 977w, art/photos/stacks-l.webp 1674w" sizes="(max-width: 700px) 100vw, 23vw" width="2369" height="3396" loading="lazy" alt="Four towers of small shelves and machines above two square plans">
-        <span>Stacks</span>
-      </a>
-      <a class="plot" id="open-box" style="--r:1.239" href="art/photos/open-box.jpg" data-size="3070 × 2477 px, 1.6 MB">
-        <img src="art/photos/open-box-s.webp" srcset="art/photos/open-box-s.webp 700w, art/photos/open-box-m.webp 1400w, art/photos/open-box-l.webp 2400w" sizes="(max-width: 700px) 100vw, 41vw" width="3070" height="2477" loading="lazy" alt="A box of blocks with a far side that breaks up into the air">
-        <span>Open box</span>
-      </a>
-      <a class="plot" id="ring" style="--r:0.964" href="art/photos/ring.jpg" data-size="2695 × 2797 px, 2.5 MB">
-        <img src="art/photos/ring-s.webp" srcset="art/photos/ring-s.webp 674w, art/photos/ring-m.webp 1349w, art/photos/ring-l.webp 2312w" sizes="(max-width: 700px) 100vw, 32vw" width="2695" height="2797" loading="lazy" alt="A ring of creased lines around an empty middle">
-        <span>Ring</span>
-      </a>
-    </div>
-    <div class="row">
-      <a class="plot" id="dunes" style="--r:1.761" href="art/photos/dunes.jpg" data-size="3911 × 2221 px, 2.5 MB">
-        <img src="art/photos/dunes-s.webp" srcset="art/photos/dunes-s.webp 700w, art/photos/dunes-m.webp 1400w, art/photos/dunes-l.webp 2400w" sizes="(max-width: 700px) 100vw, 59vw" width="3911" height="2221" loading="lazy" alt="Horizontal lines that make a landscape of hills">
-        <span>Dunes</span>
-      </a>
-      <a class="plot" id="ripple" style="--r:1.108" href="art/photos/ripple.jpg" data-size="2755 × 2487 px, 1.9 MB">
-        <img src="art/photos/ripple-s.webp" srcset="art/photos/ripple-s.webp 700w, art/photos/ripple-m.webp 1400w, art/photos/ripple-l.webp 2400w" sizes="(max-width: 700px) 100vw, 37vw" width="2755" height="2487" loading="lazy" alt="Light rings on a black square of horizontal lines">
-        <span>Ripple</span>
-      </a>
-    </div>
-    <div class="row">
-      <a class="plot" id="bark" style="--r:1.456" href="art/photos/bark.jpg" data-size="3886 × 2669 px, 3.5 MB">
-        <img src="art/photos/bark-s.webp" srcset="art/photos/bark-s.webp 700w, art/photos/bark-m.webp 1400w, art/photos/bark-l.webp 2400w" sizes="(max-width: 700px) 100vw, 49vw" width="3886" height="2669" loading="lazy" alt="A cracked texture, similar to bark, around an empty disc">
-        <span>Bark and disc</span>
-      </a>
-      <a class="plot" id="clouds" style="--r:0.700" href="art/photos/clouds.jpg" data-size="2385 × 3408 px, 3.6 MB">
-        <img src="art/photos/clouds-s.webp" srcset="art/photos/clouds-s.webp 490w, art/photos/clouds-m.webp 980w, art/photos/clouds-l.webp 1680w" sizes="(max-width: 700px) 100vw, 24vw" width="2385" height="3408" loading="lazy" alt="Soft clouds, made of rows of small dots">
-        <span>Clouds</span>
-      </a>
-      <a class="plot" id="clouds-2" style="--r:0.703" href="art/photos/clouds-2.jpg" data-size="2418 × 3441 px, 4.6 MB">
-        <img src="art/photos/clouds-2-s.webp" srcset="art/photos/clouds-2-s.webp 492w, art/photos/clouds-2-m.webp 984w, art/photos/clouds-2-l.webp 1686w" sizes="(max-width: 700px) 100vw, 24vw" width="2418" height="3441" loading="lazy" alt="Grey and violet clouds, made of fine dots">
-        <span>Clouds 2</span>
-      </a>
-    </div>
+    <a class="plot" id="corner-tower" style="--r:0.693" href="art/photos/corner-tower.jpg" data-size="3400 × 4908 px, 3.5 MB">
+      <img src="art/photos/corner-tower-s.webp" srcset="art/photos/corner-tower-s.webp 485w, art/photos/corner-tower-m.webp 970w, art/photos/corner-tower-l.webp 1663w" sizes="(max-width: 700px) 100vw, min(75vw, 69vh)" width="3400" height="4908" alt="A dark tower block, seen from the ground, in vertical lines">
+    </a>
+    <a class="plot" id="cube" style="--r:1.419" href="art/photos/cube.jpg" data-size="3419 × 2409 px, 2.1 MB">
+      <img src="art/photos/cube-s.webp" srcset="art/photos/cube-s.webp 700w, art/photos/cube-m.webp 1400w, art/photos/cube-l.webp 2400w" sizes="(max-width: 700px) 100vw, min(75vw, 142vh)" width="3419" height="2409" loading="lazy" alt="A cube of blocks that breaks into small pieces on the left">
+    </a>
+    <a class="plot" id="falling-blocks" style="--r:0.702" href="art/photos/falling-blocks.jpg" data-size="2423 × 3454 px, 2.4 MB">
+      <img src="art/photos/falling-blocks-s.webp" srcset="art/photos/falling-blocks-s.webp 491w, art/photos/falling-blocks-m.webp 982w, art/photos/falling-blocks-l.webp 1684w" sizes="(max-width: 700px) 100vw, min(75vw, 70vh)" width="2423" height="3454" loading="lazy" alt="A block with a square hole that breaks into hundreds of small boxes">
+    </a>
+    <a class="plot" id="facade" style="--r:1.407" href="art/photos/facade.jpg" data-size="3656 × 2598 px, 1.8 MB">
+      <img src="art/photos/facade-s.webp" srcset="art/photos/facade-s.webp 700w, art/photos/facade-m.webp 1400w, art/photos/facade-l.webp 2400w" sizes="(max-width: 700px) 100vw, min(75vw, 141vh)" width="3656" height="2598" loading="lazy" alt="A long glass building in vertical lines of different widths">
+    </a>
+    <a class="plot" id="red-moire" style="--r:1.412" href="art/photos/red-moire.jpg" data-size="3399 × 2408 px, 2.9 MB">
+      <img src="art/photos/red-moire-s.webp" srcset="art/photos/red-moire-s.webp 700w, art/photos/red-moire-m.webp 1400w, art/photos/red-moire-l.webp 2400w" sizes="(max-width: 700px) 100vw, min(75vw, 141vh)" width="3399" height="2408" loading="lazy" alt="Red and white waves of vertical lines on black paper">
+    </a>
+    <a class="plot" id="pebbles" style="--r:1.446" href="art/photos/pebbles.jpg" data-size="3614 × 2500 px, 2.7 MB">
+      <img src="art/photos/pebbles-s.webp" srcset="art/photos/pebbles-s.webp 700w, art/photos/pebbles-m.webp 1400w, art/photos/pebbles-l.webp 2400w" sizes="(max-width: 700px) 100vw, min(75vw, 145vh)" width="3614" height="2500" loading="lazy" alt="Rounded shapes in a field of vertical lines">
+    </a>
+    <a class="plot" id="stacks" style="--r:0.698" href="art/photos/stacks.jpg" data-size="2369 × 3396 px, 2.7 MB">
+      <img src="art/photos/stacks-s.webp" srcset="art/photos/stacks-s.webp 488w, art/photos/stacks-m.webp 977w, art/photos/stacks-l.webp 1674w" sizes="(max-width: 700px) 100vw, min(75vw, 70vh)" width="2369" height="3396" loading="lazy" alt="Four towers of small shelves and machines above two square plans">
+    </a>
+    <a class="plot" id="open-box" style="--r:1.239" href="art/photos/open-box.jpg" data-size="3070 × 2477 px, 1.6 MB">
+      <img src="art/photos/open-box-s.webp" srcset="art/photos/open-box-s.webp 700w, art/photos/open-box-m.webp 1400w, art/photos/open-box-l.webp 2400w" sizes="(max-width: 700px) 100vw, min(75vw, 124vh)" width="3070" height="2477" loading="lazy" alt="A box of blocks with a far side that breaks up into the air">
+    </a>
+    <a class="plot" id="ring" style="--r:0.964" href="art/photos/ring.jpg" data-size="2695 × 2797 px, 2.5 MB">
+      <img src="art/photos/ring-s.webp" srcset="art/photos/ring-s.webp 674w, art/photos/ring-m.webp 1349w, art/photos/ring-l.webp 2312w" sizes="(max-width: 700px) 100vw, min(75vw, 96vh)" width="2695" height="2797" loading="lazy" alt="A ring of creased lines around an empty middle">
+    </a>
+    <a class="plot" id="dunes" style="--r:1.761" href="art/photos/dunes.jpg" data-size="3911 × 2221 px, 2.5 MB">
+      <img src="art/photos/dunes-s.webp" srcset="art/photos/dunes-s.webp 700w, art/photos/dunes-m.webp 1400w, art/photos/dunes-l.webp 2400w" sizes="(max-width: 700px) 100vw, min(75vw, 176vh)" width="3911" height="2221" loading="lazy" alt="Horizontal lines that make a landscape of hills">
+    </a>
+    <a class="plot" id="ripple" style="--r:1.108" href="art/photos/ripple.jpg" data-size="2755 × 2487 px, 1.9 MB">
+      <img src="art/photos/ripple-s.webp" srcset="art/photos/ripple-s.webp 700w, art/photos/ripple-m.webp 1400w, art/photos/ripple-l.webp 2400w" sizes="(max-width: 700px) 100vw, min(75vw, 111vh)" width="2755" height="2487" loading="lazy" alt="Light rings on a black square of horizontal lines">
+    </a>
+    <a class="plot" id="bark" style="--r:1.456" href="art/photos/bark.jpg" data-size="3886 × 2669 px, 3.5 MB">
+      <img src="art/photos/bark-s.webp" srcset="art/photos/bark-s.webp 700w, art/photos/bark-m.webp 1400w, art/photos/bark-l.webp 2400w" sizes="(max-width: 700px) 100vw, min(75vw, 146vh)" width="3886" height="2669" loading="lazy" alt="A cracked texture, similar to bark, around an empty disc">
+    </a>
+    <a class="plot" id="clouds" style="--r:0.700" href="art/photos/clouds.jpg" data-size="2385 × 3408 px, 3.6 MB">
+      <img src="art/photos/clouds-s.webp" srcset="art/photos/clouds-s.webp 490w, art/photos/clouds-m.webp 980w, art/photos/clouds-l.webp 1680w" sizes="(max-width: 700px) 100vw, min(75vw, 70vh)" width="2385" height="3408" loading="lazy" alt="Soft clouds, made of rows of small dots">
+    </a>
+    <a class="plot" id="clouds-2" style="--r:0.703" href="art/photos/clouds-2.jpg" data-size="2418 × 3441 px, 4.6 MB">
+      <img src="art/photos/clouds-2-s.webp" srcset="art/photos/clouds-2-s.webp 492w, art/photos/clouds-2-m.webp 984w, art/photos/clouds-2-l.webp 1686w" sizes="(max-width: 700px) 100vw, min(75vw, 70vh)" width="2418" height="3441" loading="lazy" alt="Grey and violet clouds, made of fine dots">
+    </a>
     <!-- /plots -->
   </main>
 
-  <dialog aria-label="Plot">
+  <dialog aria-label="Work">
     <div class="view"><img alt=""></div>
     <div class="bar">
-      <strong></strong>
-      <a class="button full" target="_blank">Original size</a>
+      <span class="count"></span>
+      <a class="full" target="_blank">Original size</a>
       <button type="button" data-go="-1">Previous</button>
       <button type="button" data-go="1">Next</button>
       <button type="button" data-close>Close</button>

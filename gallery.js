@@ -21,7 +21,7 @@
     fit();
     img.alt = thumb.alt;
     img.src = plot.href.replace(/\.jpg$/, '-l.webp');
-    dialog.querySelector('strong').textContent = plot.querySelector('span').textContent;
+    dialog.querySelector('.count').textContent = `${at + 1}/${plots.length}`;
     full.href = plot.href;
     full.title = plot.dataset.size;
     history.replaceState(null, '', '#' + plot.id);
@@ -62,6 +62,21 @@
   });
   dialog.addEventListener('close', () => history.replaceState(null, '', location.pathname));
   addEventListener('resize', () => { if (dialog.open && !view.classList.contains('real')) fit(); });
+
+  // The numbers: a click moves to the work, and the number of the work on the screen is marked.
+  const numbers = [...document.querySelectorAll('.numbers a')];
+  numbers.forEach((n, i) => n.addEventListener('click', e => {
+    e.preventDefault();                       // no #hash: it opens the viewer after a reload
+    plots[i].scrollIntoView();
+  }));
+  function mark() {
+    const end = scrollY + innerHeight > document.documentElement.scrollHeight - 2;
+    const now = end ? plots.length - 1 : plots.findLastIndex(p => p.getBoundingClientRect().top < innerHeight / 2);
+    numbers.forEach((n, i) => i === Math.max(now, 0) ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'));
+  }
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
 
   const first = plots.findIndex(p => '#' + p.id === location.hash);
   if (first >= 0) show(first);
