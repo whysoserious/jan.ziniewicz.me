@@ -11,8 +11,9 @@ a:hover, button:hover { background: var(--ink); color: var(--paper); }
 :focus-visible { outline: 3px solid; outline-offset: 3px; }
 ::selection { background: var(--ink); color: var(--paper); }
 
-/* The text stays on the left. The works move on the right. */
-body { display: grid; grid-template-columns: minmax(250px, 23vw) minmax(0, 1fr); }
+/* The text stays on the left. The works move on the right. On a wide screen the page stays in the
+   middle, so the text and the works are near each other. */
+body { display: grid; grid-template-columns: max(250px, min(32vw, 30ch + 2 * var(--gap))) minmax(0, 1fr); max-width: 1300px; margin: 0 auto; }
 header { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--gap); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; overflow: auto; }
 header p { max-width: 30ch; }
 .links li { display: flex; flex-wrap: wrap; gap: 0 1.5em; }
