@@ -11,7 +11,6 @@
     at = (i + plots.length) % plots.length;
     if (!dialog.open) dialog.showModal();     // first: fit() measures the open dialog
     const plot = plots[at], thumb = plot.querySelector('img');
-    view.classList.remove('real');
     img.removeAttribute('src');               // do not show the old picture during the load
     // Not img.width: that is the size on the screen, not the size of the file.
     const w = thumb.getAttribute('width'), h = thumb.getAttribute('height');
@@ -28,21 +27,34 @@
   }
 
   function fit() {
+    view.classList.remove('real');
+    full.textContent = 'Original size';
     const s = getComputedStyle(view), r = plots[at].style.getPropertyValue('--r');
     const w = view.clientWidth - 2 * parseFloat(s.paddingLeft), h = view.clientHeight - 2 * parseFloat(s.paddingTop);
     img.style.width = Math.min(w, h * r) + 'px';
     img.style.height = 'auto';
   }
 
-  // One click shows the original: one pixel of the file on one CSS pixel.
+  // The original: one pixel of the file on one CSS pixel. x and y (0 to 1) are the point to show.
+  function real(x = .5, y = .5) {
+    const plot = plots[at], file = new Image();
+    view.classList.add('real');
+    img.style.width = img.getAttribute('width') + 'px';
+    view.scrollTo(x * img.offsetWidth - view.clientWidth / 2, y * img.offsetHeight - view.clientHeight / 2);
+    full.textContent = 'Fit to screen';
+    file.onload = () => { if (plots[at] === plot) img.src = file.src; };   // until then, the smaller file stays
+    file.src = plot.href;
+  }
+
   img.addEventListener('click', e => {
+    if (view.classList.contains('real')) return fit();
     const b = img.getBoundingClientRect();
-    const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-    if (view.classList.toggle('real')) {
-      img.src = plots[at].href;
-      img.style.width = img.getAttribute('width') + 'px';
-      view.scrollTo(x * img.offsetWidth - view.clientWidth / 2, y * img.offsetHeight - view.clientHeight / 2);
-    } else fit();
+    real((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height);
+  });
+  full.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    view.classList.contains('real') ? fit() : real();
   });
 
   plots.forEach((plot, i) => plot.addEventListener('click', e => {
