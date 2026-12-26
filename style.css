@@ -1,7 +1,7 @@
 /* Two colours, one font, one size of text. */
 :root { --ink: #0b0b0b; --paper: #e8e8e5; --gap: clamp(16px, 1.6vw, 28px); }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-padding-bottom: calc(var(--gap) + 30px); background: var(--paper); color: var(--ink); color-scheme: light; }
+html { background: var(--paper); color: var(--ink); color-scheme: light; }
 body { font: 400 15px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; -webkit-text-size-adjust: 100%; }
 h1, h2 { font: inherit; }
 h1 { font-weight: 700; }
@@ -32,11 +32,11 @@ main { display: grid; justify-items: center; gap: 18vh; padding: var(--gap) var(
 .plot { scroll-margin-top: var(--gap); width: fit-content; }
 .plot img { display: block; width: min(71vw, 86vh * var(--r)); max-width: 100%; height: auto; }
 
-/* The copyright line is always at the bottom of the screen, at the height of the email and in the
-   middle below the works. The works go behind it. On a phone it is below the last work. */
+/* The copyright line is at the end of the page, below the last work and in the middle. At the end
+   of the scroll it is at the height of the email. On a phone it is on the left. */
 header { grid-area: 1 / 1; }
 main, footer { grid-area: 1 / 2; }
-footer { align-self: end; position: sticky; bottom: 0; padding: 8px var(--gap) var(--gap) 0; background: var(--paper); text-align: center; }
+footer { align-self: end; padding: 8px var(--gap) var(--gap) 0; text-align: center; }
 @media (pointer: coarse) { footer { padding-bottom: calc(var(--gap) + .3em); } }
 
 html:has(dialog[open]) { overflow: hidden; }
@@ -58,7 +58,7 @@ dialog[open] { display: flex; flex-direction: column; }
   .links { display: flex; flex-wrap: wrap; gap: 0 1.5em; }
   .links a, .links button { display: inline-block; padding: .7em 0; }
   main { gap: 72px; padding: 0 var(--gap) 40px; }
-  footer { position: static; padding: 0 var(--gap) 40px; text-align: left; }
+  footer { padding: 0 var(--gap) 40px; text-align: left; }
   .plot, .plot img { width: 100%; }
   .bar { justify-content: space-between; gap: 0 .8em; font-size: 14px; }
   .bar > * { padding: 1em 0; }
