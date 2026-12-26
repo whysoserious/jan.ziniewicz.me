@@ -24,6 +24,7 @@
     full.href = plot.href;
     full.title = plot.dataset.size;
     history.replaceState(null, '', '#' + plot.id);
+    window.goatcounter?.count?.({ path: 'work-' + plot.id, title: `Work ${at + 1}`, event: true });
   }
 
   function fit() {
