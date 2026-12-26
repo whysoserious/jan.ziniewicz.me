@@ -75,16 +75,21 @@
   dialog.addEventListener('close', () => history.replaceState(null, '', location.pathname));
   addEventListener('resize', () => { if (dialog.open && !view.classList.contains('real')) fit(); });
 
-  // The numbers: a click moves to the work, and the number of the work on the screen is marked.
+  // The numbers: a click moves to the work, and the number of the work in the middle is marked.
   const numbers = [...document.querySelectorAll('.numbers a')];
   numbers.forEach((n, i) => n.addEventListener('click', e => {
     e.preventDefault();                       // no #hash: it opens the viewer after a reload
     plots[i].scrollIntoView({ block: innerWidth > 700 ? 'center' : 'start' });
   }));
   function mark() {
-    const end = scrollY + innerHeight > document.documentElement.scrollHeight - 2;
-    const now = end ? plots.length - 1 : plots.findLastIndex(p => p.getBoundingClientRect().top < innerHeight / 2);
-    numbers.forEach((n, i) => i === Math.max(now, 0) ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'));
+    // The work in the middle of the screen, or the nearest one when the middle is in a gap.
+    const middle = innerHeight / 2;
+    const away = plots.map(p => {
+      const b = p.getBoundingClientRect();
+      return Math.max(b.top - middle, middle - b.bottom, 0);
+    });
+    const now = away.indexOf(Math.min(...away));
+    numbers.forEach((n, i) => i === now ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'));
   }
   addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);

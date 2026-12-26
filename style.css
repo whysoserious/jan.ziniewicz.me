@@ -19,6 +19,7 @@ header p { max-width: 30ch; }
 
 .numbers { display: grid; grid-template-columns: repeat(7, 1.9em); margin-left: -.45em; }
 .numbers a { display: grid; place-items: center; height: 1.9em; text-decoration: none; }
+.numbers a:hover { background: none; color: inherit; text-decoration: underline; }   /* only the current number is black */
 .numbers a[aria-current] { background: var(--ink); color: var(--paper); }
 
 /* One work at a time, with equal margins on its left and right. No work is cropped. */
