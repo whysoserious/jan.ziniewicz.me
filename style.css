@@ -3,7 +3,8 @@
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--paper); color: var(--ink); color-scheme: light; }
 body { font: 400 15px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; -webkit-text-size-adjust: 100%; }
-h1 { font: inherit; font-weight: 700; }
+h1, h2 { font: inherit; }
+h1 { font-weight: 700; }
 ol, ul { list-style: none; padding: 0; }
 a, button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 a:hover, button:hover { background: var(--ink); color: var(--paper); }
@@ -42,7 +43,7 @@ dialog[open] { display: flex; flex-direction: column; }
   body { display: block; }
   header { position: static; height: auto; gap: 1.4em; }
   header p { max-width: none; }
-  .numbers { display: none; }
+  .index { display: none; }
   .links { display: flex; flex-wrap: wrap; gap: 0 1.5em; }
   .links a, .links button { display: inline-block; padding: .7em 0; }
   main { gap: 72px; padding: 0 var(--gap) 72px; }
